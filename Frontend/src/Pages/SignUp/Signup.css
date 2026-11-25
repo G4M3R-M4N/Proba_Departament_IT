@@ -2,8 +2,8 @@
 
 .signup-container
 {
-    width: 600px;
-    height: 550px;
+    width: 550px;
+    height: 500px;
     border-radius: 25px;
     background-color : #2B4ED6;
     margin-top : 50px;
@@ -20,4 +20,39 @@
     letter-spacing: 0%;
     text-align: center;
     vertical-align: middle;
+}
+
+.inputs-wrapper
+{
+    height : 65%;
+    display : flex;
+    align-items : center;
+    justify-content : space-around;
+    flex-direction : column;
+}
+
+.button-wrapper
+{
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    height : 20%;
+    border-radius: 15px;
+}
+
+button
+{
+    width : 60%;
+    height : 60%;
+    font-family: Montserrat;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 36px;
+    text-align: center;
+    vertical-align: middle;
+    background-color : black;
+    color : white;
+    border : none;
+    border-radius : 10px;
+    cursor : pointer;
 }
