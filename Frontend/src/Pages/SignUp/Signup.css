@@ -1,5 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+.signup-page
+{
+    justify-content : center;
+    align-items : center;
+}
+
+.background
+{
+    justify-content : center;
+    position : absolute;
+    z-index : 1;
+}
+
 .signup-container
 {
     width: 550px;
@@ -7,6 +20,8 @@
     border-radius: 25px;
     background-color : #2B4ED6;
     margin-top : 50px;
+    Z-index : 10;
+
 }
 
 .signup-text
