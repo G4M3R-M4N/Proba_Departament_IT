@@ -22,6 +22,9 @@ export default function Signup() {
     return (
     <div className = "signup-page">
 
+        <div className = "background">
+            <img src={TestoasaIcon} />
+        </div>
 
         <div className="signup-container">
 
