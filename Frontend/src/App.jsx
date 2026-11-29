@@ -9,11 +9,7 @@ function App() {
   return (
     <div className="container">
         <TopContainer />
-
-      <div className="signup-container">
         <Signup />
-      </div>
-
     </div>
   )
 }
