@@ -7,7 +7,9 @@ import MailIcon from '../../assets/MailIcon.svg'
 import PhoneIcon from '../../assets/PhoneIcon.svg'
 import LockIcon from '../../assets/LockIcon.svg'
 
-import TestoasaIcon from '../../assets/TelefonStyleBG.svg'
+import TestoasaIcon from '../../assets/TestoasaBG.svg'
+import PhoneIconBG from '../../Assets/TelefonStyleBG.svg'
+import ImagineCiudataBG from '../../Assets/ImagineCiudataBG.svg'
 
 
 
@@ -21,6 +23,15 @@ export default function Signup() {
 
     return (
     <div className = "signup-page">
+        <div className="imgTestoasa">
+            <img src= {TestoasaIcon} />
+        </div>
+        <div className="imgPhone">               
+            <img src ={PhoneIconBG} />
+        </div>
+        <div className="imgCiudata">
+            <img src={ImagineCiudataBG}/>
+        </div>
 
         <div className="signup-container">
 
