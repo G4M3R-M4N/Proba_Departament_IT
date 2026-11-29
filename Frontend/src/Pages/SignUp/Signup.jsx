@@ -13,13 +13,24 @@ import ImagineCiudataBG from '../../Assets/ImagineCiudataBG.svg'
 
 
 
-export default function Signup() {
+export default function Signup(props) {
+
+    const {onLoginSuccess} = props;
 
     const [rememberName, setRememberName] = useState();
     const [rememberPhone, setRememberPhone] = useState();
     const [rememberEmail, setRememberEmail] = useState();
     const [rememberPassword, setRememberPassword] = useState();
     const [rememberConfirmPassword, setRememberConfirmPassword] = useState();
+
+    const handleSignup = () =>
+    {
+        if(rememberConfirmPassword === rememberPassword)
+        {
+            console.log("Signed Up");
+            onLoginSuccess();    
+        }
+    };
 
     return (
     <div className = "signup-page">
@@ -46,19 +57,7 @@ export default function Signup() {
             </div>
 
             <div className = 'button-wrapper'>
-                <button
-                onClick = {() => {
-                    console.log(rememberName);
-                    console.log(rememberPhone);     
-                    console.log(rememberEmail);
-                    console.log(rememberPassword);
-                    console.log(rememberConfirmPassword);
-                    if(rememberPassword === rememberConfirmPassword)
-                        console.log("Passwords match");
-                    else
-                        console.log("Passwords do not match");
-                }}
-                >
+                <button onClick={handleSignup}>
                     Sign Up
                 </button>
             </div>

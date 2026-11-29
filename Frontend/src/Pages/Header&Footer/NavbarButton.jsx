@@ -2,7 +2,7 @@ import './NavbarButton.css'
 
 export default function NavbarButton(props)
 {
-    const {text, func} = props;
+    const {text} = props;
 
     return (
         <div className = "buttonWrapper">
