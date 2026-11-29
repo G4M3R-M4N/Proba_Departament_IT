@@ -9,7 +9,7 @@ function App() {
   return (
     <div className="container">
       <div className = "version">
-        <p> <b>Versiunea - Homepage</b></p>
+        <p> <b>Versiunea - Frontend</b></p>
       </div>
 
         <TopContainer />
