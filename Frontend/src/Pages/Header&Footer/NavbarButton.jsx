@@ -2,11 +2,11 @@ import './NavbarButton.css'
 
 export default function NavbarButton(props)
 {
-    const {text} = props;
+    const {text, onClick} = props;
 
     return (
         <div className = "buttonWrapper">
-            <button>{text}</button>
+            <button onClick = {onClick}>{text}</button>
         </div>
     )
 }

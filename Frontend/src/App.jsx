@@ -7,17 +7,17 @@ function App() {
   const [count, setCount] = useState(0)
 
   const [isLoggedIn, setLoggedIn] = useState(() => {
-    return localStorage.getItem("isLoggedIn") === true;
+    return localStorage.getItem("isLoggedIn") === "true";
   });
 
   const handleLoginSucces= () => {
     localStorage.setItem("isLoggedIn", "true");
-    setLoggedIn("true");
+    setLoggedIn(true);
   };
 
   const handleLogout = () => {
     localStorage.removeItem("isLoggedIn");
-    setLoggedIn("false");
+    setLoggedIn(false);
   };
 
   return (
@@ -25,7 +25,6 @@ function App() {
       <div className = "version">
         <p> <b>Versiunea - Navbar</b></p>
       </div>
-
         <Navbar isLoggedIn = {isLoggedIn} onLogout = {handleLogout}/>
         <Signup onLoginSuccess = {handleLoginSucces}/>
     </div>

@@ -14,7 +14,10 @@ export default function Navbar(props)
             <>
                 <NavbarButton text = "Search" />
                 <NavbarButton text = "Profile" />
-                <NavbarButton text = "Logout" />
+                <NavbarButton text = "Logout" onClick = {() => {
+                    console.log("Logout");
+                    onLogout();
+                }} />
             </>
         )
     }
@@ -23,8 +26,8 @@ export default function Navbar(props)
         navButtons = (
             <>
                 <NavbarButton text = "Search" />
-                <NavbarButton text = "Login" />
                 <NavbarButton text = "Register" />
+                <NavbarButton text = "Login" />
             </>
         )
     }
