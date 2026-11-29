@@ -6,3 +6,11 @@
     align-items : center;
     background-color: #FAFBFB;
 }
+
+.version
+{
+    position: fixed;
+    right : 89%;
+    top: 95%;
+    color :indigo;
+}

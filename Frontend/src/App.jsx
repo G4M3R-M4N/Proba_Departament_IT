@@ -8,6 +8,10 @@ function App() {
 
   return (
     <div className="container">
+      <div className = "version">
+        <p> <b>Versiunea - Homepage</b></p>
+      </div>
+
         <TopContainer />
         <Signup />
     </div>
