@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Signup from './Pages/SignUp/Signup.jsx'
-import TopContainer from './Pages/TopContainer.jsx'
+import TopContainer from './Pages/Header&Footer/TopContainer.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -9,7 +9,7 @@ function App() {
   return (
     <div className="container">
       <div className = "version">
-        <p> <b>Versiunea - Header/Navbar</b></p>
+        <p> <b>Versiunea - Navbar</b></p>
       </div>
 
         <TopContainer />

@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+.buttonWrapper
+{
+    display: flex;
+    height: 90%;
+    width: 90%;
+    justify-content: center;
+    align-content: center;
+}
+
+.buttonWrapper button
+{
+    background-color: transparent;
+    border: 2px solid transparent;
+    color: white;
+    font-family: Montserrat;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 24px;
+    border-radius: 15px;
+    line-height: 100%;
+    letter-spacing: 0%;
+}
+
+.buttonWrapper button:hover
+{
+    border-color: white;
+}
