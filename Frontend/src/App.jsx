@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Signup from './Pages/SignUp/Signup.jsx'
+import Homepage from './Pages/Homepage/Homepage.jsx'
 import Navbar from './Pages/Header&Footer/TopContainer.jsx'
 
 function App() {
@@ -26,7 +27,7 @@ function App() {
         <p> <b>Versiunea - Navbar</b></p>
       </div>
         <Navbar isLoggedIn = {isLoggedIn} onLogout = {handleLogout}/>
-        <Signup onLoginSuccess = {handleLoginSucces}/>
+        <Homepage />
     </div>
   )
 }
