@@ -1,34 +1,25 @@
 import { useState } from 'react'
 import './App.css'
+
 import Signup from './Pages/SignUp/Signup.jsx'
 import Homepage from './Pages/Homepage/Homepage.jsx'
-import Navbar from './Pages/Header&Footer/TopContainer.jsx'
+import Navbar from './Pages/Header&Footer/Navbar.jsx'
+import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom'
+import PageLayout from './Layouts/PageLayout.jsx'
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  const [isLoggedIn, setLoggedIn] = useState(() => {
-    return localStorage.getItem("isLoggedIn") === "true";
-  });
-
-  const handleLoginSucces= () => {
-    localStorage.setItem("isLoggedIn", "true");
-    setLoggedIn(true);
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem("isLoggedIn");
-    setLoggedIn(false);
-  };
+  
+  const router = createBrowserRouter(
+    createRoutesFromElements(
+      <Route path = '/' element = {<PageLayout/>}>
+        <Route index element = {<Homepage/>}/>
+        <Route path = 'signup' element = {<Signup/>} />
+      </Route>
+    )
+  )
 
   return (
-    <div className="container">
-      <div className = "version">
-        <p> <b>Versiunea - Navbar</b></p>
-      </div>
-        <Navbar isLoggedIn = {isLoggedIn} onLogout = {handleLogout}/>
-        <Homepage />
-    </div>
+    <RouterProvider router={router}/>
   )
 }
 

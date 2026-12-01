@@ -13,9 +13,7 @@ import ImagineCiudataBG from '../../Assets/ImagineCiudataBG.svg'
 
 
 
-export default function Signup(props) {
-
-    const {onLoginSuccess} = props;
+export default function Signup() {
 
     const [rememberName, setRememberName] = useState();
     const [rememberPhone, setRememberPhone] = useState();
@@ -27,8 +25,7 @@ export default function Signup(props) {
     {
         if(rememberConfirmPassword === rememberPassword)
         {
-            console.log("Signed Up");
-            onLoginSuccess();    
+            console.log("Signed Up"); 
         }
     };
 

@@ -1,28 +1,12 @@
-import './TopContainer.css'
+import './Navbar.css'
 
 import NavbarButton from './NavbarButton.jsx'
 import LogoIcon from '../../assets/LogoIcon.svg'
 
-export default function Navbar(props)
+export default function Navbar()
 {
-    const {isLoggedIn, onLogout} = props;
-
     let navButtons;
-    if(isLoggedIn)
-    {
-        navButtons = (
-            <>
-                <NavbarButton text = "Search" />
-                <NavbarButton text = "Profile" />
-                <NavbarButton text = "Logout" onClick = {() => {
-                    console.log("Logout");
-                    onLogout();
-                }} />
-            </>
-        )
-    }
-    else
-    {
+
         navButtons = (
             <>
                 <NavbarButton text = "Search" />
@@ -30,7 +14,6 @@ export default function Navbar(props)
                 <NavbarButton text = "Login" />
             </>
         )
-    }
 
     return(
         <div className="top-container">
