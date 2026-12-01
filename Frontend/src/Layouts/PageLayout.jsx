@@ -6,9 +6,11 @@ import { Outlet } from "react-router-dom";
 export default function PageLayout()
 {   
     return (
-        <div className="container">
+        <div className="pageWrapper">
             <Navbar/>
-            <Outlet/>
+            <div className="container">
+                <Outlet/>
+            </div>
         </div>
     )
 }

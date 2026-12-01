@@ -1,6 +1,7 @@
 import "./Signup.css"
 import { useState } from "react"    
 import InputContainer from "./InputStuff/InputContainer.jsx"
+import InputContainerPassword from "./InputStuff/InputContainerPassword.jsx"
 
 import FullNameIcon from '../../assets/FullNameIcon.svg'
 import MailIcon from '../../assets/MailIcon.svg'
@@ -49,8 +50,8 @@ export default function Signup() {
                 <InputContainer text="Full Name" image={FullNameIcon} setThing={setRememberName} />
                 <InputContainer text="Phone Number" image={PhoneIcon} setThing={setRememberPhone} />
                 <InputContainer text="Email" image={MailIcon} setThing={setRememberEmail} />
-                <InputContainer text="Password" image={LockIcon} setThing={setRememberPassword} />
-                <InputContainer text="Confirm Password" image={LockIcon} setThing={setRememberConfirmPassword} />
+                <InputContainerPassword text="Password" image={LockIcon} setThing={setRememberPassword} />
+                <InputContainerPassword text="Confirm Password" image={LockIcon} setThing={setRememberConfirmPassword} />
             </div>
 
             <div className = 'button-wrapper'>

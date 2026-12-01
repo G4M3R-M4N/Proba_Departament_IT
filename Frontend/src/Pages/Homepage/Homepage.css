@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Finger+Paint&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+.mainContainer
+{
+    min-height: 150vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    padding-top: 10%;
+}
+
+.mainContainer p
+{
+    font-family: Finger Paint;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 128px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+}
+
+.logoContainer
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.bigLine
+{
+    background-color: #2B4ED6;
+    display: flex;
+    justify-content: center;
+}
+
+.bigLine p
+{
+    padding: 3%;
+    font-family: Montserrat;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 48px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    color: white;
+}
