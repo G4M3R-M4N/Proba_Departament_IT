@@ -3,12 +3,17 @@
 
 .mainContainer
 {
-    min-height: 150vh;
+    margin-top: 1%;
+    height: 200vh;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-direction: column;
     padding-top: 10%;
+    background-image: url('../../assets/HomepageBG.svg');
+    background-size: cover;
+    background-position: center;
 }
 
 .mainContainer p
@@ -35,6 +40,7 @@
     background-color: #2B4ED6;
     display: flex;
     justify-content: center;
+    margin-bottom: 20%;
 }
 
 .bigLine p
