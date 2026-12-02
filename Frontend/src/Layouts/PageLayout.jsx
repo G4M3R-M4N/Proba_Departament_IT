@@ -8,9 +8,7 @@ export default function PageLayout()
     return (
         <div className="pageWrapper">
             <Navbar/>
-            <div className="container">
-                <Outlet/>
-            </div>
+            <Outlet/>
         </div>
     )
 }
