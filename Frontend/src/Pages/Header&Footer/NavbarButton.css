@@ -22,9 +22,17 @@
     border-radius: 15px;
     line-height: 100%;
     letter-spacing: 0%;
+    padding: 5%;
+    transition: all 0.2s ease;
 }
 
 .buttonWrapper button:hover
 {
     border-color: white;
+    transform: scale(1.05);
+}
+
+.buttonWrapper button:active
+{
+    transform: scale(0.98);
 }

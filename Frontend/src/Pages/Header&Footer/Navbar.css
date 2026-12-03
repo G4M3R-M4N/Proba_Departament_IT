@@ -3,7 +3,7 @@
 .top-container
 {
     width: 100%;
-    height: 10%;
+    height: 10vh;
     border-radius: 0px 0px 25px 25px;
     background-color : #2B4ED6;
     position : fixed;
@@ -18,6 +18,18 @@
     display : flex;
     justify-content : space-between;
     align-items : center;
+}
+.textAndIcon img:hover
+{
+    transform: scale(1.05);
+}
+.textAndIcon img:active
+{
+    transform: scale(0.98);
+}
+.textAndIcon img
+{
+    transition: all 0.2s ease;
 }
 
 .name-wrapper

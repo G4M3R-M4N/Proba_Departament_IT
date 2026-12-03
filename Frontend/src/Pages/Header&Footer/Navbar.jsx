@@ -14,7 +14,7 @@ export default function Navbar()
             <>
                 <NavbarButton text = "Search" />
                 <NavbarButton text = "Register" onClick = {() => navigate('/signup')}/>
-                <NavbarButton text = "Login" />
+                <NavbarButton text = "Login" onClick = {() => navigate('/signin')}/>
             </>
         )
 

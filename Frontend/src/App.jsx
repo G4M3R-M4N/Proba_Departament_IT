@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import './App.css'
 
-import Signup from './Pages/SignUp/Signup.jsx'
+import SignupPage from './Pages/SignUp/Signup.jsx'
 import Homepage from './Pages/Homepage/Homepage.jsx'
-import Navbar from './Pages/Header&Footer/Navbar.jsx'
+import SigninPage from './Pages/SigninPage/Signin.jsx'
 import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom'
 import PageLayout from './Layouts/PageLayout.jsx'
 
@@ -13,7 +13,8 @@ function App() {
     createRoutesFromElements(
       <Route path = '/' element = {<PageLayout/>}>
         <Route index element = {<Homepage/>}/>
-        <Route path = 'signup' element = {<Signup/>} />
+        <Route path = 'signup' element = {<SignupPage/>} />
+        <Route path = 'signin' element = {<SigninPage/>} />
       </Route>
     )
   )

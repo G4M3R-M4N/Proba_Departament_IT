@@ -3,18 +3,18 @@
 
 .mainContainer
 {
-    margin-top: 1%;
-    height: 200vh;
-    width: 100%;
+    margin-top: 10vh;
+    min-height: 190vh;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-direction: column;
-    padding-top: 10%;
     background-image: url('../../assets/HomepageBG.svg');
     background-size: cover;
     background-position: center;
 }
+
+
 
 .mainContainer p
 {
@@ -29,6 +29,7 @@
 
 .logoContainer
 {
+    padding-top: 5%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -37,10 +38,10 @@
 
 .bigLine
 {
+    margin-bottom: 15%;
     background-color: #2B4ED6;
     display: flex;
     justify-content: center;
-    margin-bottom: 20%;
 }
 
 .bigLine p

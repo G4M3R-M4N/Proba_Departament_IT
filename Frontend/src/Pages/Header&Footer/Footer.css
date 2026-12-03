@@ -16,4 +16,13 @@
 {
     height: 80%;
     width: 80%;
+    transition: all 0.2s ease;
+}
+.footerContainer img:hover
+{
+    transform: scale(1.2);
+}
+.footerContainer img:active
+{
+    transform: scale(0.98);
 }
