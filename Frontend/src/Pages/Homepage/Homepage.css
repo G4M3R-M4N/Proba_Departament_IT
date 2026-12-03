@@ -5,6 +5,7 @@
 {
     margin-top: 10vh;
     min-height: 190vh;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -50,7 +51,7 @@
     font-family: Montserrat;
     font-weight: 600;
     font-style: SemiBold;
-    font-size: 48px;
+    font-size: 6vh;
     line-height: 100%;
     letter-spacing: 0%;
     text-align: center;
