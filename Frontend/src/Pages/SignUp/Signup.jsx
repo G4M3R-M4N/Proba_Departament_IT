@@ -1,15 +1,12 @@
 import "./Signup.css"
 import { useState } from "react"    
-import InputContainer from "./InputStuff/InputContainer.jsx"
-import InputContainerPassword from "./InputStuff/InputContainerPassword.jsx"
+import InputContainer from "../InputStuff/InputContainer.jsx"
+import InputContainerPassword from "../InputStuff/InputContainerPassword.jsx"
 
 import FullNameIcon from '../../assets/FullNameIcon.svg'
 import MailIcon from '../../assets/MailIcon.svg'
 import PhoneIcon from '../../assets/PhoneIcon.svg'
 import LockIcon from '../../assets/LockIcon.svg'
-
-import BackgroundImg from '../../assets/Background.svg'
-
 
 
 export default function Signup() {
