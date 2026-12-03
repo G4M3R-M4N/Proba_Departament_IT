@@ -2,7 +2,7 @@
 
 .signin-page
 {
-    padding-top: 5%;
+    padding: 5%;
     width: 100%;
     display : flex;
     flex:1;
@@ -15,14 +15,14 @@
 
 .signin-container
 {
-    padding: 2%;
+    padding: 3%;
     display: flex;
-    justify-content: space-between;
+    justify-content: space-evenly;
     flex-direction: column;
     width: 500px;
-    height: 400px;
+    height: 440px;
     border-radius: 25px;
-    background-color : #2B4ED6;
+    background-color : #2B4ED6;;
 }
 
 .signin-text
@@ -40,12 +40,11 @@
 
 .SigninInputWrapper
 {
-    height : 65%;
+    height : 85%;
     width: 100%;
-    padding : 5%;
     display : flex;
     align-items : center;
-    justify-content : space-around;
+    justify-content : space-evenly;
     flex-direction : column;
 }
 
@@ -57,6 +56,28 @@
     align-items : center;
     height : 20%;
     width: 100%;
+}
+
+.signinTextWrapper button
+{
+    background-color : transparent;
+    border : none;
+    color : white;
+    font-family: Montserrat;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-decoration-style: solid;
+    text-decoration-thickness: 0;
+    text-decoration:underline;
+    cursor : pointer;
+}
+.signinTextWrapper button:hover
+{
+    opacity: 0.8;
 }
 
 .signinTextWrapper p

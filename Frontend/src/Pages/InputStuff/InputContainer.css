@@ -3,7 +3,7 @@
 .input-wrapper
 {
     border-bottom : 1px solid white;
-    height : 30px;
+    height : 15%;
     width : 90%;
     display : flex;
     justify-content : space-around;

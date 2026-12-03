@@ -11,10 +11,19 @@ import LockIcon from '../../assets/LockIcon.svg'
 
 export default function Signin() {
 
-    return (
-    <div className = "signin-page">
-        
-        <div className="signin-container">
+    const [forgotPassword, setForgotPassword] = useState(false);
+
+    const handleForgotPassword = () =>
+    {
+        setForgotPassword(!forgotPassword);
+    }
+
+    let activeContainer;
+
+    if(!forgotPassword)
+    {
+        activeContainer = (
+           <div className="signin-container">
 
             <p className="signin-text">Bine ai revenit influencer IT!</p>
             
@@ -30,10 +39,39 @@ export default function Signin() {
             </div>
 
             <div className = 'signinTextWrapper'>
-                <p><NavLink to="/forgot-password">Forgot password</NavLink></p>
+                <button onClick={handleForgotPassword}>
+                    Forgot Password?
+                </button>
                 <p>No account? Press here to <NavLink to="/signup">sign up</NavLink></p>
             </div>
         </div>
+        );
+    }
+    else
+    {
+        activeContainer = (
+            <div className="signin-container">
+                <p className="signin-text">Forgot Password</p>
+                <div className = 'SigninInputWrapper'>
+                    <InputContainer text="Email" image={MailIcon} setThing={() => {}} />
+                </div>
+                <div className = 'signinButtonWrapper'>
+                    <button onClick={() => {console.log("Password Reset")}}>
+                        Send
+                    </button>
+                </div>
+                <div className = 'signinTextWrapper'>
+                    <button onClick={handleForgotPassword}>
+                        Back to Sign In
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+    <div className = "signin-page">
+        {activeContainer}
     </div>
     );
 }
