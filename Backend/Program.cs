@@ -1,5 +1,3 @@
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Driver;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,7 +19,7 @@ var usersCollection = database.GetCollection<User>("Users");
 var app = builder.Build();
 app.UseCors("AllowReact");
 
-app.Map("/signup", async (SignupRequest data) =>
+app.MapPost("/signup", async (SignupRequest data) =>
 {
     if(string.IsNullOrWhiteSpace(data.email) || string.IsNullOrWhiteSpace(data.password) 
     || string.IsNullOrWhiteSpace(data.fullName) || string.IsNullOrWhiteSpace(data.phoneNumber))
@@ -47,19 +45,31 @@ app.Map("/signup", async (SignupRequest data) =>
     return Results.Ok(new {message = "Cont creat!"});
 });
 
-app.Run("http://localhost:2007");
-
-record SignupRequest(string fullName, string phoneNumber, string email, string password);
-
-class User
+app.MapPost("/login", async(LoginRequest data) =>
 {
-    [BsonId]
-    [BsonRepresentation(BsonType.ObjectId)]
-    public string? Id { get; set; }
+    if(string.IsNullOrWhiteSpace(data.email) || string.IsNullOrWhiteSpace(data.password))
+    {
+        return Results.BadRequest(new {message = "Completeaza parola"});
+    }
 
-    public string fullName { get; set; } = string.Empty;
-    public string phoneNumber { get; set; } = string.Empty;
-    public string email { get; set; } = string.Empty;
-    public string password { get; set; } = string.Empty;
+    var user = await usersCollection.Find(u => u.email == data.email).FirstOrDefaultAsync();
+    if(user == null || !BCrypt.Net.BCrypt.Verify(data.password, user.password))
+    {
+        return Results.Json(new {message = "Nu exista acel utilizator!"}, statusCode: 401);
+    }
 
-}
+    return Results.Ok(
+        new
+        {
+            message = "Autentificat",
+            user = new
+            {
+                id = user.Id,
+                fullName = user.fullName,
+                email = user.email
+            }
+        }
+    );
+});
+
+app.Run("http://localhost:2007");
