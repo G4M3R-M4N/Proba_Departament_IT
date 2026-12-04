@@ -17,11 +17,43 @@ export default function Signup() {
     const [rememberPassword, setRememberPassword] = useState();
     const [rememberConfirmPassword, setRememberConfirmPassword] = useState();
 
-    const handleSignup = () =>
+    const handleSignup = async() =>
     {
-        if(rememberConfirmPassword === rememberPassword)
+        if(rememberPassword !== rememberConfirmPassword)
         {
-            console.log("Signed Up"); 
+            console.log("parolele nu conincid!!!");
+            return;
+        }
+
+        try
+        {
+            const response = await fetch("http://localhost:2007/signup", {
+            method : "POST", 
+            headers :{
+                "Content-Type" : "application/json",
+            },
+            body: JSON.stringify({
+                    fullName : rememberName,
+                    phoneNumber: rememberPhone,
+                    email: rememberEmail,
+                    password: rememberPassword
+                }),
+        });
+        
+        const data = await response.json();
+        if(response.ok)
+        {
+            console.log(data.message);
+        }
+        else
+        {
+            console.error(data.message);
+        }
+        }
+
+        catch(error)
+        {
+            console.error("Serverul C# nu raspunde", error);
         }
     };
 
