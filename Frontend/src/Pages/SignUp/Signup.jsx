@@ -7,22 +7,61 @@ import FullNameIcon from '../../assets/FullNameIcon.svg'
 import MailIcon from '../../assets/MailIcon.svg'
 import PhoneIcon from '../../assets/PhoneIcon.svg'
 import LockIcon from '../../assets/LockIcon.svg'
+import { useNavigate } from "react-router-dom"
 
 
 export default function Signup() {
 
+    const navigate = useNavigate();
+
     const [rememberName, setRememberName] = useState();
+    const [username, setUsername] = useState();
     const [rememberPhone, setRememberPhone] = useState();
     const [rememberEmail, setRememberEmail] = useState();
     const [rememberPassword, setRememberPassword] = useState();
     const [rememberConfirmPassword, setRememberConfirmPassword] = useState();
 
-    const handleSignup = () =>
+    const handleSignup = async() =>
     {
-        if(rememberConfirmPassword === rememberPassword)
+        if(rememberPassword !== rememberConfirmPassword)
         {
-            console.log("Signed Up"); 
+            console.log("parolele nu conincid!!!");
+            return;
         }
+
+        try
+        {
+            const response = await fetch("http://localhost:2007/signup", {
+            method : "POST", 
+            headers :{
+                "Content-Type" : "application/json",
+            },
+            body: JSON.stringify({
+                    fullName : rememberName,
+                    username : username,
+                    phoneNumber: rememberPhone,
+                    email: rememberEmail,
+                    password: rememberPassword
+                }),
+        });
+        
+        const data = await response.json();
+        if(response.ok)
+        {
+            console.log(data.message);
+            navigate("/signin");
+        }
+        else
+        {
+            console.error(data.message);
+        }
+        }
+
+        catch(error)
+        {
+            console.error("Serverul C# nu raspunde", error);
+        }
+        
     };
 
     return (
@@ -34,6 +73,7 @@ export default function Signup() {
             
             <div className = 'inputs-wrapper'>
                 <InputContainer text="Full Name" image={FullNameIcon} setThing={setRememberName} />
+                <InputContainer text="User Name" image= {FullNameIcon} setThing={setUsername}/>
                 <InputContainer text="Phone Number" image={PhoneIcon} setThing={setRememberPhone} />
                 <InputContainer text="Email" image={MailIcon} setThing={setRememberEmail} />
                 <InputContainerPassword text="Password" image={LockIcon} setThing={setRememberPassword} />
