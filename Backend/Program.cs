@@ -15,6 +15,7 @@ builder.Services.AddCors(options =>
 var mongoClient = new MongoClient("mongodb+srv://TopMan07:tintin2007@departamentit.odurb3c.mongodb.net/");
 var database = mongoClient.GetDatabase("DepartamentIT");
 var usersCollection = database.GetCollection<User>("Users");
+var videosCollection = database.GetCollection<Video>("Videos");
 
 var app = builder.Build();
 app.UseCors("AllowReact");
@@ -102,4 +103,46 @@ app.MapGet("/users/{id}", async (string id) =>
         });
 });
 
+app.MapGet("/users/{id}/videos", async (string id) =>
+{
+    var userVideos = await videosCollection.Find(v => v.UserId == id).SortByDescending(v => v.CreatedAt).ToListAsync();
+    return Results.Ok(userVideos);
+});
+
+app.MapPost("/videos", async (HttpRequest request) =>
+{
+   var form = await request.ReadFormAsync();
+   var file = form.Files["video"];
+   var userId = form["userID"].ToString();
+   var title = form["title"].ToString();
+
+   if(file == null || file.Length == 0 || string.IsNullOrWhiteSpace(userId))
+    {
+        return Results.BadRequest(new {message = "Nu ai incarcat un video"});
+    } 
+
+    var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
+    Directory.CreateDirectory(uploadsFolder);
+
+    var uniqueFileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+    var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+    using (var stream = new FileStream(filePath, FileMode.Create))
+    {
+        await file.CopyToAsync(stream);
+    }
+
+    var newVideo = new Video
+    {
+        UserId = userId,
+        Title = title,
+        VideoURL = $"/uploads/{uniqueFileName}",
+        CreatedAt = DateTime.UtcNow
+    };
+
+    await videosCollection.InsertOneAsync(newVideo);
+    return Results.Ok(newVideo);
+}).DisableAntiforgery();
+
+app.UseStaticFiles();
 app.Run("http://localhost:2007");

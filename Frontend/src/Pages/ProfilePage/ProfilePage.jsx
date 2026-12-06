@@ -8,6 +8,7 @@ export default function ProfilePage()
     const {id} = useParams();
     const [user, getUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [videos, setVideos] = useState([]);
 
     const savedUser = localStorage.getItem("user");
     const currentUser = savedUser ? JSON.parse(savedUser) : null;
@@ -17,18 +18,26 @@ export default function ProfilePage()
         const fetchProfile = async () => {
             setLoading(true);
             try {
-                const response = await fetch(`http://localhost:2007/users/${id}`);
-                const data = await response.json();
+                const [userResponse, videoResponse] = await Promise.all([
+                    fetch(`http://localhost:2007/users/${id}`),
+                    fetch(`http://localhost:2007/users/${id}/videos`)
+                ]);
 
-
-                if(response.ok)
+                if(userResponse.ok)
                 {
-                    getUser(data);
+                    const userData = await userResponse.json();
+                    getUser(userData);
                 }
                 else
                 {
                     console.log("Nu s-a gasit cont");
                 }
+                if(videoResponse.ok)
+                {
+                    const videoData = await videoResponse.json();
+                    setVideos(videoData);
+                }
+                
             }
             catch(error)
             {
@@ -62,7 +71,22 @@ export default function ProfilePage()
                     </div>
                 </div>
 
-                <div className="videos"> 
+                <div className="videos">
+                    {videos.length == 0 ?
+                    (<p>Nu are videoclipuri</p>) :
+                    (
+                        videos.map((video) => (
+                            <div key = {video.id} className='videoCard'>
+                                <video 
+                                src = {`http://localhost:2007${video.VideoURL}`}
+                                controls
+                                preload="metadata"
+                                />
+                                <p>{video.Title}</p>
+                            </div>
+                        ))
+                    )
+                }
                 </div>
             </div>
         </div>
