@@ -66,7 +66,10 @@ export default function ProfilePage()
                         </div>
                         {
                             ownProfile &&
+                            <div className = "profileButtons">
                             <button>Edit profile</button>
+                            <button>Upload video</button>
+                            </div>
                         }
                     </div>
                 </div>
@@ -78,11 +81,11 @@ export default function ProfilePage()
                         videos.map((video) => (
                             <div key = {video.id} className='videoCard'>
                                 <video 
-                                src = {`http://localhost:2007${video.VideoURL}`}
+                                src = {`http://localhost:2007${video.videoURL}`}
                                 controls
                                 preload="metadata"
                                 />
-                                <p>{video.Title}</p>
+                                <p>{video.title}</p>
                             </div>
                         ))
                     )
