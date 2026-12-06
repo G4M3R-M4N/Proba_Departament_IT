@@ -3,11 +3,13 @@
 .input-wrapper
 {
     border-bottom : 1px solid white;
-    height : 15%;
+    align-items: center;
+    height : 6vh;
     width : 90%;
     display : flex;
+    border-radius: 20px;
+    padding: 2%;
     justify-content : space-around;
-    padding-bottom : 5px;
 }
 
 input

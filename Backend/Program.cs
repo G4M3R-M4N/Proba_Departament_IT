@@ -27,15 +27,21 @@ app.MapPost("/signup", async (SignupRequest data) =>
         return Results.BadRequest(new {message  = "Toate campurile sunt obligatorii"});
     }
 
-    var existingUser = await usersCollection.Find(u => (u.email == data.email) || (u.fullName == data.fullName)).FirstOrDefaultAsync();
+    var existingUser = await usersCollection.Find(u => u.email == data.email).FirstOrDefaultAsync();
     if(existingUser != null)
     {
         return Results.Conflict(new {message = "Exista deja un cont cu acest email"});
+    }
+    existingUser = await usersCollection.Find(u => u.username == data.username).FirstOrDefaultAsync();
+    if(existingUser != null)
+    {
+        return Results.Conflict(new {message = "Exista deja un cont cu acest username"});
     }
 
     var newUser = new User
     {
         fullName = data.fullName,
+        username = data.username,
         phoneNumber = data.phoneNumber,
         email = data.email,
         password = BCrypt.Net.BCrypt.HashPassword(data.password)
@@ -70,6 +76,30 @@ app.MapPost("/login", async(LoginRequest data) =>
             }
         }
     );
+});
+
+app.MapGet("/users/{id}", async (string id) =>
+{
+    if(!MongoDB.Bson.ObjectId.TryParse(id, out _))
+    {
+        return Results.BadRequest(new {message = "ID invalid"});
+    }
+
+    var user = await usersCollection.Find(u => u.Id == id).FirstOrDefaultAsync();
+
+    if(user == null)
+    {
+        return Results.NotFound(new {message = "Utilizatorul nu exista"});
+    }
+
+    return Results.Ok(
+        new
+        {
+            fullName = user.fullName,
+            username = user.username,
+            id = user.Id,
+            email = user.email
+        });
 });
 
 app.Run("http://localhost:2007");

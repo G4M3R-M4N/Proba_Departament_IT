@@ -1,6 +1,7 @@
 public record SignupRequest
 (
     string fullName, 
+    string username,
     string phoneNumber, 
     string email, 
     string password

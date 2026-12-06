@@ -3,6 +3,7 @@ import './PageLayout.css'
 
 import Navbar from "../Pages/Header&Footer/Navbar";
 import { Outlet } from "react-router-dom";
+import Footer from "../Pages/Header&Footer/Footer";
 export default function PageLayout()
 {   
     return (

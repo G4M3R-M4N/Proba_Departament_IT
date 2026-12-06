@@ -24,28 +24,6 @@ export default function Navbar()
         navigate("/signin")
     }
 
-    let navButtons;
-    if(localStorage.getItem("user") === null)
-    {
-        navButtons = (
-            <>
-                <NavbarButton text = "Search" />
-                <NavbarButton text = "Register" onClick = {() => navigate('/signup')}/>
-                <NavbarButton text = "Login" onClick = {() => navigate('/signin')}/>
-            </>
-        )
-    }
-    else
-    {
-        navButtons = (
-            <>
-                <NavbarButton text = "Search" />
-                <NavbarButton text = "Profile" onClick = {() => {}}/>
-                <NavbarButton text = "Logout" onClick = {handleLogout}/>
-            </>
-        )
-    }
-
     return(
         <div className="top-container">
             <div className = "textAndIcon">
@@ -59,7 +37,7 @@ export default function Navbar()
                 {
                     user ? (
                         <>
-                            <NavbarButton text = "Profile" onClick = {() => {}}/>
+                            <NavbarButton text = "Profile" onClick = {() => navigate('/profile/' + user.id)}/>
                             <NavbarButton text = "Logout" onClick = {handleLogout}/>
                         </>
                     ) : (

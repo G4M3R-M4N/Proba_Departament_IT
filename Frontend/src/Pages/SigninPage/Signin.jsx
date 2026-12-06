@@ -65,7 +65,7 @@ export default function Signin() {
 
             <p className="signin-text">Bine ai revenit influencer IT!</p>
             
-            <div className = 'SigninInputWrapper'>
+            <div className = 'signinInputWrapper'>
                 <InputContainer text="Email" image={MailIcon} setThing={setEmail} />
                 <InputContainerPassword text="Password" image={LockIcon} setThing={setPassword} />
             </div>
