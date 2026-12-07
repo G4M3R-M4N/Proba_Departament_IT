@@ -111,6 +111,30 @@ app.MapGet("/users/{id}/videos", async (string id) =>
     return Results.Ok(userVideos);
 });
 
+app.MapGet("/users/search", async (string? query) =>
+{
+    if (string.IsNullOrWhiteSpace(query))
+        return Results.Ok(new List<object>());
+
+    var safeQuery = System.Text.RegularExpressions.Regex.Escape(query.Trim());
+    var regex = new MongoDB.Bson.BsonRegularExpression(safeQuery, "i");
+
+    var filter = Builders<User>.Filter.Regex(u => u.username, regex);
+
+    var users = await usersCollection
+        .Find(filter)
+        .Limit(10)
+        .ToListAsync();
+
+    var results = users.Select(u => new
+    {
+        id = u.Id,
+        username = u.username
+    });
+
+    return Results.Ok(results);
+});
+
 app.MapPost("/videos", async (HttpRequest request) =>
 {
    var form = await request.ReadFormAsync();
