@@ -76,7 +76,7 @@ export default function ProfilePage()
 
                 <div className="videos">
                     {videos.length == 0 ?
-                    (<p>Nu are videoclipuri</p>) :
+                    (<p className='noVideos'>No videos :(</p>) :
                     (
                         videos.map((video) => (
                             <div key = {video.id} className='videoCard'>
@@ -85,7 +85,9 @@ export default function ProfilePage()
                                 controls
                                 preload="metadata"
                                 />
-                                <p>{video.title}</p>
+                                <div className="videoInfo">
+                                    <p>{video.title}</p>
+                                </div>
                             </div>
                         ))
                     )

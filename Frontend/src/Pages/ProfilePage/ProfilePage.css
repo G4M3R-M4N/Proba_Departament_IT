@@ -12,7 +12,7 @@
 .profilePageContainer
 {
     margin-top: 8%;
-    padding: 0% 2% 0% 2%;
+    padding: 0% 2% 2% 2%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -24,16 +24,63 @@
     min-height: 80vh;
 }
 
-.videos {
+.videos 
+{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 20px;
     width: 100%;
     margin-top: 30px;
-    box-sizing: border-box;
 }
 
+.videoCard
+{
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+}
 
+.videoCard video
+{
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.videoInfo
+{
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+}
+
+.videoInfo p
+{
+    color: white;
+    font-family: Montserrat;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 100%;
+    line-height: 100%;
+    letter-spacing: 0%;
+    overflow-wrap: anywhere;
+}
+
+.noVideos
+{
+    grid-area: 1/2;
+    height: 45vh;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    color: white;
+    font-family: Montserrat;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 350%;
+    line-height: 100%;
+    letter-spacing: 0%;
+}
 
 .profileInfo
 {

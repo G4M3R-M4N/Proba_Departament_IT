@@ -22,22 +22,24 @@ app.UseCors("AllowReact");
 
 app.MapPost("/signup", async (SignupRequest data) =>
 {
-    if(string.IsNullOrWhiteSpace(data.email) || string.IsNullOrWhiteSpace(data.password) 
-    || string.IsNullOrWhiteSpace(data.fullName) || string.IsNullOrWhiteSpace(data.phoneNumber))
+    if(string.IsNullOrWhiteSpace(data.fullName) || string.IsNullOrWhiteSpace(data.username)
+    || string.IsNullOrWhiteSpace(data.phoneNumber) || string.IsNullOrWhiteSpace(data.email)
+    || string.IsNullOrWhiteSpace(data.password))
     {
-        return Results.BadRequest(new {message  = "Toate campurile sunt obligatorii"});
+        return Results.BadRequest(new {message = "Toate campurile sunt obligatorii"});
     }
 
-    var existingUser = await usersCollection.Find(u => u.email == data.email).FirstOrDefaultAsync();
-    if(existingUser != null)
-    {
-        return Results.Conflict(new {message = "Exista deja un cont cu acest email"});
-    }
-    existingUser = await usersCollection.Find(u => u.username == data.username).FirstOrDefaultAsync();
-    if(existingUser != null)
-    {
-        return Results.Conflict(new {message = "Exista deja un cont cu acest username"});
-    }
+    if(!data.email.Contains("@") && !data.email.Contains("."))
+        return Results.BadRequest(new {message = "Introdu un email valid"});
+    if(data.password.Length < 8)
+        return Results.BadRequest(new {message = "Parola trebuie sa aiba minim 8 caractere"});
+
+    if (await usersCollection.Find(u => u.username == data.username).AnyAsync())
+        return Results.Conflict(new { message = "Acest username este deja folosit" });
+
+    if (await usersCollection.Find(u => u.email == data.email).AnyAsync())
+        return Results.Conflict(new { message = "Există deja un cont cu acest email" });
+
 
     var newUser = new User
     {
